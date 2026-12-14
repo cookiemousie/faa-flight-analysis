@@ -1,6 +1,6 @@
 ---
-title: "faa-flight-analysis"
-subtitle: "SQL & Visual Analysis of DOT On-Time Performance Data"
+title: "January 2025 U.S. Airline On-Time Performance"
+subtitle: "Visual Analysis of Data Extracted via SQL"
 authors:
   - name: Jacob Meyer
     email: jm3756@georgetown.edu
@@ -38,10 +38,61 @@ p6b = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p6b.csv')
 p7 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p7.csv')
 ```
 
+
+## 1. Carrier Schedule Tail Risk: Multi-Day Delays vs. Early Departures (Q1 & Q2)
+
 ```{python}
 
+plt.rcParams['axes.edgecolor'] = '#CCCCCC'
+plt.rcParams['axes.linewidth'] = 0.8
 
-p1.head()
+def clean_airline(s):
+    name, code = s.split(": ")
+    for suffix in [" Airlines Inc.", " Air Lines Inc.", " Airlines Co.",
+                   " Air Lines", " Airways", " Airline", " Air"]:
+        name = name.replace(suffix, "")
+    return f"{name} ({code})"
+
+df_12 = pd.merge(p1, p2, on="airline_name").sort_values("max_departure_delay_min", ascending=True)
+df_12["label"] = df_12["airline_name"].apply(clean_airline)
+
+fig, (ax1, ax2) = plt.subplots(
+    1, 2, figsize=(13, 6.2), sharey=True, gridspec_kw={"width_ratios": [1.35, 1]}
+)
+y_pos = np.arange(len(df_12))
+
+bars1 = ax1.barh(y_pos, df_12["max_departure_delay_min"], color="#C0392B", height=0.66, alpha=0.9)
+ax1.set_yticks(y_pos)
+ax1.set_yticklabels(df_12["label"], fontsize=10)
+ax1.set_xlabel("Maximum Departure Delay (Minutes)", fontweight="bold")
+ax1.set_title("Q1: Worst Single Departure Delay", fontweight="bold", pad=10)
+ax1.set_xlim(0, 3950)
+ax1.xaxis.set_major_formatter(mtick.StrMethodFormatter("{x:,.0f}"))
+ax1.grid(axis="x", linestyle="--", alpha=0.4)
+ax1.set_axisbelow(True)
+ax1.spines[["top", "right"]].set_visible(False)
+
+for bar, val in zip(bars1, df_12["max_departure_delay_min"]):
+    ax1.text(val + 45, bar.get_y() + bar.get_height()/2,
+             f"{val:,}m ({val/60:.1f}h)", va="center", ha="left", fontsize=8.8)
+
+bars2 = ax2.barh(y_pos, df_12["max_early_departure_min"], color="#2471A3", height=0.66, alpha=0.9)
+ax2.set_xlabel("Maximum Early Departure (Minutes Ahead of Schedule)", fontweight="bold")
+ax2.set_title("Q2: Earliest Departure Ahead of Schedule", fontweight="bold", pad=10)
+ax2.set_xlim(0, 62)
+ax2.grid(axis="x", linestyle="--", alpha=0.4)
+ax2.set_axisbelow(True)
+ax2.spines[["top", "right"]].set_visible(False)
+
+for bar, val in zip(bars2, df_12["max_early_departure_min"]):
+    ax2.text(val + 1.0, bar.get_y() + bar.get_height()/2,
+             f"{val} min", va="center", ha="left", fontsize=8.8)
+
+fig.suptitle("Asymmetric Schedule Tail Risk: Multi-Day Delays vs. Capped Early Departures (Jan 2025)",
+             fontsize=13.5, fontweight="bold", y=0.98)
+plt.tight_layout(rect=[0, 0, 1, 0.94])
+plt.show()
+```
 
 ```
 
