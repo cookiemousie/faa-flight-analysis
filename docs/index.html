@@ -20,40 +20,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -189,11 +155,12 @@ background: #29891895;
    
   <ul>
   <li><a href="#executive-snapshot" id="toc-executive-snapshot" class="nav-link active" data-scroll-target="#executive-snapshot">Executive Snapshot</a></li>
-  <li><a href="#carrier-schedule-tail-risk-multi-day-delays-vs.-early-departures-q1-q2" id="toc-carrier-schedule-tail-risk-multi-day-delays-vs.-early-departures-q1-q2" class="nav-link" data-scroll-target="#carrier-schedule-tail-risk-multi-day-delays-vs.-early-departures-q1-q2">1. Carrier Schedule Tail Risk: Multi-Day Delays vs.&nbsp;Early Departures (Q1 &amp; Q2)</a></li>
-  <li><a href="#flight-volume-by-day-of-week-q3" id="toc-flight-volume-by-day-of-week-q3" class="nav-link" data-scroll-target="#flight-volume-by-day-of-week-q3">2. Flight Volume by Day of Week (Q3)</a></li>
-  <li><a href="#worst-performing-origin-airport-per-carrier-q5" id="toc-worst-performing-origin-airport-per-carrier-q5" class="nav-link" data-scroll-target="#worst-performing-origin-airport-per-carrier-q5">3. Worst-Performing Origin Airport per Carrier (Q5)</a></li>
-  <li><a href="#flight-cancellation-drivers-hub-impact-q6a-q6b" id="toc-flight-cancellation-drivers-hub-impact-q6a-q6b" class="nav-link" data-scroll-target="#flight-cancellation-drivers-hub-impact-q6a-q6b">4. Flight Cancellation Drivers &amp; Hub Impact (Q6a &amp; Q6b)</a></li>
-  <li><a href="#daily-flight-volume-3-day-rolling-trend-q7" id="toc-daily-flight-volume-3-day-rolling-trend-q7" class="nav-link" data-scroll-target="#daily-flight-volume-3-day-rolling-trend-q7">5. Daily Flight Volume &amp; 3-Day Rolling Trend (Q7)</a></li>
+  <li><a href="#executive-overview" id="toc-executive-overview" class="nav-link" data-scroll-target="#executive-overview">Executive Overview</a></li>
+  <li><a href="#asymmetric-schedule-tail-risk-multi-day-delays-vs.-early-departures" id="toc-asymmetric-schedule-tail-risk-multi-day-delays-vs.-early-departures" class="nav-link" data-scroll-target="#asymmetric-schedule-tail-risk-multi-day-delays-vs.-early-departures">1. Asymmetric Schedule Tail Risk: Multi-Day Delays vs.&nbsp;Early Departures</a></li>
+  <li><a href="#spoke-vulnerability-where-each-carrier-struggles-most" id="toc-spoke-vulnerability-where-each-carrier-struggles-most" class="nav-link" data-scroll-target="#spoke-vulnerability-where-each-carrier-struggles-most">2. Spoke Vulnerability: Where Each Carrier Struggles Most</a></li>
+  <li><a href="#winter-weather-paralyzed-southern-mid-atlantic-hubs" id="toc-winter-weather-paralyzed-southern-mid-atlantic-hubs" class="nav-link" data-scroll-target="#winter-weather-paralyzed-southern-mid-atlantic-hubs">3. Winter Weather Paralyzed Southern &amp; Mid-Atlantic Hubs</a></li>
+  <li><a href="#weekly-schedule-cadence-storm-shocks-across-january" id="toc-weekly-schedule-cadence-storm-shocks-across-january" class="nav-link" data-scroll-target="#weekly-schedule-cadence-storm-shocks-across-january">4. Weekly Schedule Cadence &amp; Storm Shocks Across January</a></li>
+  <li><a href="#summary-of-practical-takeaways" id="toc-summary-of-practical-takeaways" class="nav-link" data-scroll-target="#summary-of-practical-takeaways">Summary of Practical Takeaways</a></li>
   </ul>
 </nav>
     </div>
@@ -206,123 +173,58 @@ background: #29891895;
 
 <section id="executive-snapshot" class="level2">
 <h2 class="anchored" data-anchor-id="executive-snapshot">Executive Snapshot</h2>
-<p>In January 2025, U.S. reporting carriers scheduled <strong>539,747 domestic flights</strong>, completing <strong>523,435</strong> and canceling <strong>16,312 (3.02%)</strong>. Three operational patterns define the month: extreme positive skewness in departure delays, severe winter-weather disruptions across Southern and Mid-Atlantic hubs, and strong weekly schedule cyclicality.</p>
-<div id="load-data-and-imports" class="cell" data-execution_count="1">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.ticker <span class="im">as</span> mtick</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>p1 <span class="op">=</span> pd.read_csv(<span class="st">'data/mini_project_meyer_jacob_jm3756_p1.csv'</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>p2 <span class="op">=</span> pd.read_csv(<span class="st">'data/mini_project_meyer_jacob_jm3756_p2.csv'</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>p3 <span class="op">=</span> pd.read_csv(<span class="st">'data/mini_project_meyer_jacob_jm3756_p3.csv'</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>p4 <span class="op">=</span> pd.read_csv(<span class="st">'data/mini_project_meyer_jacob_jm3756_p4.csv'</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>p5 <span class="op">=</span> pd.read_csv(<span class="st">'data/mini_project_meyer_jacob_jm3756_p5.csv'</span>)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>p6a <span class="op">=</span> pd.read_csv(<span class="st">'data/mini_project_meyer_jacob_jm3756_p6a.csv'</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>p6b <span class="op">=</span> pd.read_csv(<span class="st">'data/mini_project_meyer_jacob_jm3756_p6b.csv'</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>p7 <span class="op">=</span> pd.read_csv(<span class="st">'data/mini_project_meyer_jacob_jm3756_p7.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details>
+</section>
+<section id="executive-overview" class="level2">
+<h2 class="anchored" data-anchor-id="executive-overview">Executive Overview</h2>
+<p>In January 2025, U.S. reporting carriers scheduled <strong>539,747 domestic flights</strong>, completing <strong>523,435</strong> and canceling <strong>16,312 (3.02%)</strong>. While headline completion rates exceeded 96%, aggregating the network masks sharp operational vulnerabilities. Combining SQL aggregations across carrier, airport, and daily timelines reveals <strong>four core takeaways</strong> for travelers and aviation planners:</p>
+<ol type="1">
+<li><strong>Schedule risk is profoundly asymmetric:</strong> Carriers cap early departures within a tight 22–50 minute window, whereas worst-case departure delays stretch up to <strong>55 hours</strong>—with American Airlines and its regional partners experiencing the longest single-flight disruptions.</li>
+<li><strong>Average delay extremes cluster at low-frequency spokes, not mega-hubs:</strong> A carrier’s worst-performing origin airport is typically a regional or seasonal spoke (such as Santa Maria, CA or Missoula, MT) where limited recovery aircraft amplify disruptions.</li>
+<li><strong>Winter weather paralyzed Southern and Mid-Atlantic hubs:</strong> Weather drove the majority of cancellations at <strong>95.1% of affected airports</strong> (271 of 285), hitting major connecting hubs like <strong>Dallas/Fort Worth (<code>DFW</code>)</strong> and <strong>Atlanta (<code>ATL</code>)</strong> hardest.</li>
+<li><strong>Rolling averages separate calendar quirks from storm shocks:</strong> Smoothing daily volume over a 3-day window filters out recurring Tuesday/Saturday schedule dips to isolate the post-New Year travel surge and two distinct mid- and late-January winter storm troughs.</li>
+</ol>
+<div class="callout callout-style-simple callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+January 2025 Network Benchmarks (Queries 4 &amp; 6a)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Total Canceled Flights (Q6a):</strong> <strong>16,312 flights</strong> canceled out of 539,747 scheduled (<strong>3.02%</strong> network cancellation rate).</li>
+<li><strong>Worst Overall Origin Airport (Q4):</strong> <strong>Santa Maria Public / Capt.&nbsp;G. Allan Hancock Field (<code>SMX</code>)</strong> posted the highest average departure delay at <strong>108.56 minutes</strong> (1.81 hours, treating early departures as 0 minutes).</li>
+</ul>
+</div>
 </div>
 </section>
-<section id="carrier-schedule-tail-risk-multi-day-delays-vs.-early-departures-q1-q2" class="level2">
-<h2 class="anchored" data-anchor-id="carrier-schedule-tail-risk-multi-day-delays-vs.-early-departures-q1-q2">1. Carrier Schedule Tail Risk: Multi-Day Delays vs.&nbsp;Early Departures (Q1 &amp; Q2)</h2>
-<div id="637d65bd" class="cell" data-execution_count="2">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">'axes.edgecolor'</span>] <span class="op">=</span> <span class="st">'#CCCCCC'</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">'axes.linewidth'</span>] <span class="op">=</span> <span class="fl">0.8</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clean_airline(s):</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    name, code <span class="op">=</span> s.split(<span class="st">": "</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> suffix <span class="kw">in</span> [<span class="st">" Airlines Inc."</span>, <span class="st">" Air Lines Inc."</span>, <span class="st">" Airlines Co."</span>,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                   <span class="st">" Air Lines"</span>, <span class="st">" Airways"</span>, <span class="st">" Airline"</span>, <span class="st">" Air"</span>]:</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        name <span class="op">=</span> name.replace(suffix, <span class="st">""</span>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>code<span class="sc">}</span><span class="ss">)"</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>df_12 <span class="op">=</span> pd.merge(p1, p2, on<span class="op">=</span><span class="st">"airline_name"</span>).sort_values(<span class="st">"max_departure_delay_min"</span>, ascending<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>df_12[<span class="st">"label"</span>] <span class="op">=</span> df_12[<span class="st">"airline_name"</span>].<span class="bu">apply</span>(clean_airline)</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="fl">6.2</span>), sharey<span class="op">=</span><span class="va">True</span>, gridspec_kw<span class="op">=</span>{<span class="st">"width_ratios"</span>: [<span class="fl">1.35</span>, <span class="dv">1</span>]}</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>y_pos <span class="op">=</span> np.arange(<span class="bu">len</span>(df_12))</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>bars1 <span class="op">=</span> ax1.barh(y_pos, df_12[<span class="st">"max_departure_delay_min"</span>], color<span class="op">=</span><span class="st">"#C0392B"</span>, height<span class="op">=</span><span class="fl">0.66</span>, alpha<span class="op">=</span><span class="fl">0.9</span>)</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>ax1.set_yticks(y_pos)</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>ax1.set_yticklabels(df_12[<span class="st">"label"</span>], fontsize<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">"Maximum Departure Delay (Minutes)"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"Q1: Worst Single Departure Delay"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, pad<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>ax1.set_xlim(<span class="dv">0</span>, <span class="dv">3950</span>)</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>ax1.xaxis.set_major_formatter(mtick.StrMethodFormatter(<span class="st">"</span><span class="sc">{x:,.0f}</span><span class="st">"</span>))</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>ax1.grid(axis<span class="op">=</span><span class="st">"x"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>ax1.set_axisbelow(<span class="va">True</span>)</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>ax1.spines[[<span class="st">"top"</span>, <span class="st">"right"</span>]].set_visible(<span class="va">False</span>)</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> bar, val <span class="kw">in</span> <span class="bu">zip</span>(bars1, df_12[<span class="st">"max_departure_delay_min"</span>]):</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    ax1.text(val <span class="op">+</span> <span class="dv">45</span>, bar.get_y() <span class="op">+</span> bar.get_height()<span class="op">/</span><span class="dv">2</span>,</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>             <span class="ss">f"</span><span class="sc">{</span>val<span class="sc">:,}</span><span class="ss">m (</span><span class="sc">{</span>val<span class="op">/</span><span class="dv">60</span><span class="sc">:.1f}</span><span class="ss">h)"</span>, va<span class="op">=</span><span class="st">"center"</span>, ha<span class="op">=</span><span class="st">"left"</span>, fontsize<span class="op">=</span><span class="fl">8.8</span>)</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>bars2 <span class="op">=</span> ax2.barh(y_pos, df_12[<span class="st">"max_early_departure_min"</span>], color<span class="op">=</span><span class="st">"#2471A3"</span>, height<span class="op">=</span><span class="fl">0.66</span>, alpha<span class="op">=</span><span class="fl">0.9</span>)</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">"Maximum Early Departure (Minutes Ahead of Schedule)"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"Q2: Earliest Departure Ahead of Schedule"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, pad<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>ax2.set_xlim(<span class="dv">0</span>, <span class="dv">62</span>)</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>ax2.grid(axis<span class="op">=</span><span class="st">"x"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>ax2.set_axisbelow(<span class="va">True</span>)</span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>ax2.spines[[<span class="st">"top"</span>, <span class="st">"right"</span>]].set_visible(<span class="va">False</span>)</span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> bar, val <span class="kw">in</span> <span class="bu">zip</span>(bars2, df_12[<span class="st">"max_early_departure_min"</span>]):</span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    ax2.text(val <span class="op">+</span> <span class="fl">1.0</span>, bar.get_y() <span class="op">+</span> bar.get_height()<span class="op">/</span><span class="dv">2</span>,</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>             <span class="ss">f"</span><span class="sc">{</span>val<span class="sc">}</span><span class="ss"> min"</span>, va<span class="op">=</span><span class="st">"center"</span>, ha<span class="op">=</span><span class="st">"left"</span>, fontsize<span class="op">=</span><span class="fl">8.8</span>)</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Asymmetric Schedule Tail Risk: Multi-Day Delays vs. Capped Early Departures (Jan 2025)"</span>,</span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>             fontsize<span class="op">=</span><span class="fl">13.5</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, y<span class="op">=</span><span class="fl">0.98</span>)</span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>plt.tight_layout(rect<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.94</span>])</span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details>
+<section id="asymmetric-schedule-tail-risk-multi-day-delays-vs.-early-departures" class="level2">
+<h2 class="anchored" data-anchor-id="asymmetric-schedule-tail-risk-multi-day-delays-vs.-early-departures">1. Asymmetric Schedule Tail Risk: Multi-Day Delays vs.&nbsp;Early Departures</h2>
+<p>Commercial airline schedules operate under a structural asymmetry. Flights cannot depart arbitrarily early without stranding connecting passengers and violating gate or crew windows. Consequently, across all 14 reporting carriers in January 2025 (<strong>Query 2</strong>), the earliest single departure ahead of schedule ranged narrowly from <strong>22 minutes</strong> (Envoy Air) to <strong>50 minutes</strong> (United Airlines), with an industry mean of <strong>32.9 minutes</strong>.</p>
+<p>On the delay side, however, cascading mechanical faults, crew duty-time expirations, and winter weather create extreme positive skewness. Every reporting carrier experienced at least one departure delayed by <strong>12 hours or more</strong>, led by <strong>American Airlines (3,298 minutes / 55.0 hours)</strong> and its wholly owned regional subsidiaries <strong>Envoy Air (2,983 minutes / 49.7 hours)</strong> and <strong>PSA Airlines (1,814 minutes / 30.2 hours)</strong>. By contrast, point-to-point carrier <strong>Southwest Airlines</strong> contained its worst single departure delay to <strong>721 minutes (12.0 hours)</strong>—less than a quarter of American’s maximum.</p>
+<div id="cell-fig-carrier-extremes" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-3-output-1.png" class="img-fluid figure-img"></p>
+<div id="fig-carrier-extremes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-carrier-extremes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-carrier-extremes-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-carrier-extremes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Comparison of worst single departure delay (Q1) and earliest departure ahead of schedule (Q2) across all 14 U.S. reporting carriers in January 2025.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>For travelers booking winter itineraries, schedule buffers must account for heavy right-tail risk rather than average performance—particularly when connecting between mainline carriers and regional feeders on tight layovers.</p>
 </section>
-<section id="flight-volume-by-day-of-week-q3" class="level2">
-<h2 class="anchored" data-anchor-id="flight-volume-by-day-of-week-q3">2. Flight Volume by Day of Week (Q3)</h2>
-<div id="e16326cb" class="cell" data-execution_count="3">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>day_order <span class="op">=</span> [<span class="st">"Monday"</span>, <span class="st">"Tuesday"</span>, <span class="st">"Wednesday"</span>, <span class="st">"Thursday"</span>, <span class="st">"Friday"</span>, <span class="st">"Saturday"</span>, <span class="st">"Sunday"</span>]</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>occ_jan2025 <span class="op">=</span> {<span class="st">"Monday"</span>: <span class="dv">4</span>, <span class="st">"Tuesday"</span>: <span class="dv">4</span>, <span class="st">"Wednesday"</span>: <span class="dv">5</span>, <span class="st">"Thursday"</span>: <span class="dv">5</span>,</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Friday"</span>: <span class="dv">5</span>, <span class="st">"Saturday"</span>: <span class="dv">4</span>, <span class="st">"Sunday"</span>: <span class="dv">4</span>}</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>df_p3 <span class="op">=</span> p3.set_index(<span class="st">"day_of_week"</span>).loc[day_order].reset_index()</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>df_p3[<span class="st">"avg_per_day"</span>] <span class="op">=</span> df_p3[<span class="st">"num_flights"</span>] <span class="op">/</span> df_p3[<span class="st">"day_of_week"</span>].<span class="bu">map</span>(occ_jan2025)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">9.5</span>, <span class="fl">5.2</span>))</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>colors_p3 <span class="op">=</span> [<span class="st">"#1B4F72"</span> <span class="cf">if</span> r <span class="op">&lt;=</span> <span class="dv">3</span> <span class="cf">else</span> <span class="st">"#5DADE2"</span> <span class="cf">for</span> r <span class="kw">in</span> df_p3[<span class="st">"flight_rank"</span>]]</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>bars <span class="op">=</span> ax.bar(df_p3[<span class="st">"day_of_week"</span>], df_p3[<span class="st">"num_flights"</span>], color<span class="op">=</span>colors_p3, width<span class="op">=</span><span class="fl">0.6</span>)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Total Completed Flights"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Q3: Completed Flights by Day of Week — January 2025</span><span class="ch">\n</span><span class="st">(Darker bars denote 5-occurrence days in Jan 2025; lighter bars occurred 4 times)"</span>,</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>             fontsize<span class="op">=</span><span class="fl">11.5</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, pad<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">104000</span>)</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>ax.yaxis.set_major_formatter(mtick.StrMethodFormatter(<span class="st">"</span><span class="sc">{x:,.0f}</span><span class="st">"</span>))</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>ax.grid(axis<span class="op">=</span><span class="st">"y"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>ax.set_axisbelow(<span class="va">True</span>)</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>ax.spines[[<span class="st">"top"</span>, <span class="st">"right"</span>]].set_visible(<span class="va">False</span>)</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> bar, row <span class="kw">in</span> <span class="bu">zip</span>(bars, df_p3.itertuples()):</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    ax.text(bar.get_x() <span class="op">+</span> bar.get_width()<span class="op">/</span><span class="dv">2</span>, row.num_flights <span class="op">+</span> <span class="dv">1800</span>,</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"Rank #</span><span class="sc">{</span>row<span class="sc">.</span>flight_rank<span class="sc">}</span><span class="ch">\n</span><span class="sc">{</span>row<span class="sc">.</span>num_flights<span class="sc">:,}</span><span class="ch">\n</span><span class="ss">(</span><span class="sc">{</span>row<span class="sc">.</span>avg_per_day<span class="sc">:,.0f}</span><span class="ss">/day)"</span>,</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>            ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"bottom"</span>, fontsize<span class="op">=</span><span class="fl">8.8</span>)</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details>
+<section id="spoke-vulnerability-where-each-carrier-struggles-most" class="level2">
+<h2 class="anchored" data-anchor-id="spoke-vulnerability-where-each-carrier-struggles-most">2. Spoke Vulnerability: Where Each Carrier Struggles Most</h2>
+<p>While <strong>Query 4</strong> identifies <strong>Santa Maria Public (<code>SMX</code>)</strong> as the single worst origin airport across the entire network (<strong>108.56 minutes</strong> average delay when early departures are floored at zero), breaking down each airline’s worst-performing origin airport (<strong>Query 5</strong>) shows <em>why</em> smaller stations dominate average delay rankings.</p>
+<p>Across the 14 carriers, worst-airport average delays span more than a twenty-fold range—from <strong>379.67 minutes (6.3 hours)</strong> for <strong>American Airlines at Missoula, MT (<code>MSO</code>)</strong> and <strong>287.00 minutes</strong> for <strong>SkyWest at Sarasota/Bradenton, FL (<code>SRQ</code>)</strong>, down to just <strong>18.40 minutes</strong> for <strong>Southwest Airlines at Hayden/Steamboat Springs, CO (<code>HDN</code>)</strong> (median across carriers: <strong>84.14 minutes</strong>). Notice how <strong>Allegiant Air’s</strong> worst station is <strong>Santa Maria (<code>SMX</code>) at 103.44 minutes</strong>, directly linking Query 5 back to Query 4’s overall airport leader <em>(with the slight difference between 108.56 and 103.44 reflecting Query 4’s zero-floor adjustment for early departures)</em>.</p>
+<div id="317e0c4d" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -331,171 +233,69 @@ background: #29891895;
 </div>
 </div>
 </div>
+<p>High-frequency fortress hubs maintain spare aircraft and reserve crews that absorb irregular operations. Outstations and leisure spokes (<code>MSO</code>, <code>SRQ</code>, <code>SMX</code>) often see only a handful of weekly flights—meaning a single winter storm or mechanical swap severely skews monthly reliability.</p>
 </section>
-<section id="worst-performing-origin-airport-per-carrier-q5" class="level2">
-<h2 class="anchored" data-anchor-id="worst-performing-origin-airport-per-carrier-q5">3. Worst-Performing Origin Airport per Carrier (Q5)</h2>
-<div id="97149344" class="cell" data-execution_count="4">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>df_p5 <span class="op">=</span> p5.sort_values(<span class="st">"avg_departure_delay_min"</span>, ascending<span class="op">=</span><span class="va">True</span>).copy()</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> short_airport(s):</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    city, name <span class="op">=</span> s.split(<span class="st">": "</span>, <span class="dv">1</span>)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    name <span class="op">=</span> (name.replace(<span class="st">" International"</span>, <span class="st">""</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                .replace(<span class="st">" Regional"</span>, <span class="st">""</span>)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>                .replace(<span class="st">"Public/Capt. G. Allan Hancock Field"</span>, <span class="st">"Public (SMX)"</span>)</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>                .replace(<span class="st">"George Bush Intercontinental/Houston"</span>, <span class="st">"George Bush Intercontinental"</span>)</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>                .replace(<span class="st">"Wilkes Barre Scranton"</span>, <span class="st">"Wilkes-Barre/Scranton"</span>))</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>city<span class="sc">}</span><span class="ss"> — </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>df_p5[<span class="st">"label"</span>] <span class="op">=</span> df_p5.<span class="bu">apply</span>(</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">lambda</span> r: <span class="ss">f"</span><span class="sc">{</span>clean_airline(r[<span class="st">'airline_name'</span>])<span class="sc">}</span><span class="ss">  |  </span><span class="sc">{</span>short_airport(r[<span class="st">'airport_name'</span>])<span class="sc">}</span><span class="ss">"</span>, axis<span class="op">=</span><span class="dv">1</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">11.5</span>, <span class="fl">6.2</span>))</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>y5 <span class="op">=</span> np.arange(<span class="bu">len</span>(df_p5))</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>colors_p5 <span class="op">=</span> [<span class="st">"#B03A2E"</span> <span class="cf">if</span> v <span class="op">&gt;=</span> <span class="dv">200</span> <span class="cf">else</span> (<span class="st">"#E67E22"</span> <span class="cf">if</span> v <span class="op">&gt;=</span> <span class="dv">100</span> <span class="cf">else</span> <span class="st">"#2E86C1"</span>)</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>             <span class="cf">for</span> v <span class="kw">in</span> df_p5[<span class="st">"avg_departure_delay_min"</span>]]</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>bars5 <span class="op">=</span> ax.barh(y5, df_p5[<span class="st">"avg_departure_delay_min"</span>], color<span class="op">=</span>colors_p5, height<span class="op">=</span><span class="fl">0.65</span>)</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>ax.set_yticks(y5)</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>ax.set_yticklabels(df_p5[<span class="st">"label"</span>], fontsize<span class="op">=</span><span class="fl">9.3</span>)</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Average Departure Delay (Minutes)"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Q5: Worst-Performing Origin Airport for Each Reporting Carrier (Jan 2025)"</span>,</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>             fontsize<span class="op">=</span><span class="fl">12.5</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, pad<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="dv">435</span>)</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>ax.grid(axis<span class="op">=</span><span class="st">"x"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>ax.set_axisbelow(<span class="va">True</span>)</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>ax.spines[[<span class="st">"top"</span>, <span class="st">"right"</span>]].set_visible(<span class="va">False</span>)</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> bar, val <span class="kw">in</span> <span class="bu">zip</span>(bars5, df_p5[<span class="st">"avg_departure_delay_min"</span>]):</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    ax.text(val <span class="op">+</span> <span class="dv">5</span>, bar.get_y() <span class="op">+</span> bar.get_height()<span class="op">/</span><span class="dv">2</span>, <span class="ss">f"</span><span class="sc">{</span>val<span class="sc">:.2f}</span><span class="ss"> min"</span>,</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>            va<span class="op">=</span><span class="st">"center"</span>, ha<span class="op">=</span><span class="st">"left"</span>, fontsize<span class="op">=</span><span class="dv">9</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details>
+<section id="winter-weather-paralyzed-southern-mid-atlantic-hubs" class="level2">
+<h2 class="anchored" data-anchor-id="winter-weather-paralyzed-southern-mid-atlantic-hubs">3. Winter Weather Paralyzed Southern &amp; Mid-Atlantic Hubs</h2>
+<p>When delays become unrecoverable, carriers cancel flights to reset aircraft and crew rotations. In January 2025, <strong>16,312 flights</strong> were canceled across <strong>285 origin airports</strong> (<strong>Queries 6a &amp; 6b</strong>). Evaluating each airport’s single most frequent cancellation cause reveals an overwhelming national driver: <strong>Weather was the #1 cancellation cause at 271 of 285 airports (95.1%)</strong>, generating <strong>14,316</strong> primary-cause cancellations. By comparison, <strong>Carrier</strong> issues led at only 10 low-volume airports (26 cancellations total), and <strong>National Air System (NAS)</strong> constraints led at just 4 airports (7 cancellations).</p>
+<p>Geographically, the top 15 airports hit hardest by weather cancellations reveal a striking pattern: <strong>Southern and Mid-Atlantic connecting hubs suffered far more cancellations than northern snowbelt airports.</strong> <strong>Dallas/Fort Worth (<code>DFW</code>, 1,522)</strong> and <strong>Atlanta (<code>ATL</code>, 1,064)</strong> alone accounted for more than 2,500 weather-driven cancellations, followed by <strong>Washington Reagan (<code>DCA</code>, 718)</strong>, <strong>Charlotte (<code>CLT</code>, 705)</strong>, and <strong>Houston Intercontinental (<code>IAH</code>, 500)</strong>—with secondary metro fields <strong>Dallas Love Field (<code>DAL</code>, 277)</strong> and <strong>Houston Hobby (<code>HOU</code>, 250)</strong> also ranking in the top 15.</p>
+<div id="cell-fig-cancellations" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
+<div id="fig-cancellations" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cancellations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-cancellations-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cancellations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Primary cancellation cause across all 285 airports with cancellations (left) and the top 15 airports ranked by primary-cause cancellations (right) in January 2025 (Q6b).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Northern hubs like Chicago (<code>ORD</code>) and Denver (<code>DEN</code>) maintain massive snow-removal fleets and multi-pad de-icing infrastructure. When January ice and snow storms push into the Sun Belt and Gulf Coast (<code>DFW</code>, <code>ATL</code>, <code>CLT</code>, <code>IAH</code>, <code>MSY</code>), limited de-icing throughput triggers nationwide network shutdowns across mega-hubs.</p>
+</section>
+<section id="weekly-schedule-cadence-storm-shocks-across-january" class="level2">
+<h2 class="anchored" data-anchor-id="weekly-schedule-cadence-storm-shocks-across-january">4. Weekly Schedule Cadence &amp; Storm Shocks Across January</h2>
+<p>Analyzing completed flight volume by day of the week (<strong>Query 3</strong>) highlights both airline scheduling strategy and a subtle calendar effect. In raw totals, <strong>Thursday (89,192 flights, Rank #1)</strong>, <strong>Friday (88,487, Rank #2)</strong>, and <strong>Wednesday (79,861, Rank #3)</strong> lead the month, while <strong>Saturday (62,298, Rank #6)</strong> and <strong>Tuesday (61,560, Rank #7)</strong> sit at the bottom.</p>
+<p>Because January 2025 began on a Wednesday, <strong>Wednesday, Thursday, and Friday each occurred five times</strong>, whereas the remaining days occurred four times. Normalizing by day-of-week occurrence sharpens the operational picture: <strong>Thursday (17,838/day)</strong>, <strong>Sunday (17,806/day)</strong>, <strong>Monday (17,703/day)</strong>, and <strong>Friday (17,697/day)</strong> form a high-demand business-and-weekend travel tier, while <strong>Tuesday (15,390/day)</strong> and <strong>Saturday (15,574/day)</strong> run roughly <strong>13% lighter</strong>. Meanwhile, Wednesday’s per-day average (<strong>15,972/day</strong>) was depressed because New Year’s Day (Jan 1) fell on a Wednesday.</p>
+<div id="cell-fig-weekday-volume" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div id="fig-weekday-volume" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-weekday-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-weekday-volume-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-weekday-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Completed flight volume by day of week in January 2025 (Q3), annotated with rank, monthly total, and per-day average adjusted for 4- vs.&nbsp;5-occurrence calendar days.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Plotting all 31 days alongside a <strong>3-day rolling average</strong> (<strong>Query 7</strong>, combining each day with the prior two days) bridges weekly schedule structure and the winter storm cancellations seen in Query 6b:</p>
+<div id="cell-fig-rolling-flights" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div id="fig-rolling-flights" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rolling-flights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-rolling-flights-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rolling-flights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Daily completed flights and 3-day rolling average across January 2025 (Q7), highlighting the post-holiday peak and two major winter storm disruptions.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="flight-cancellation-drivers-hub-impact-q6a-q6b" class="level2">
-<h2 class="anchored" data-anchor-id="flight-cancellation-drivers-hub-impact-q6a-q6b">4. Flight Cancellation Drivers &amp; Hub Impact (Q6a &amp; Q6b)</h2>
-<div id="01d86b79" class="cell" data-execution_count="5">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="fl">5.8</span>), gridspec_kw<span class="op">=</span>{<span class="st">"width_ratios"</span>: [<span class="fl">0.85</span>, <span class="fl">1.35</span>]})</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>reason_summary <span class="op">=</span> (p6b.groupby(<span class="st">"most_frequent_reason"</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                     .agg(airport_count<span class="op">=</span>(<span class="st">"airport_name"</span>, <span class="st">"count"</span>),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                          total_cancels<span class="op">=</span>(<span class="st">"num_cancellations"</span>, <span class="st">"sum"</span>))</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                     .sort_values(<span class="st">"airport_count"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>                     .reset_index())</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>reason_colors <span class="op">=</span> {<span class="st">"Weather"</span>: <span class="st">"#2874A6"</span>, <span class="st">"Carrier"</span>: <span class="st">"#D35400"</span>, <span class="st">"National Air System"</span>: <span class="st">"#7F8C8D"</span>}</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>bars_l <span class="op">=</span> ax1.bar(reason_summary[<span class="st">"most_frequent_reason"</span>], reason_summary[<span class="st">"airport_count"</span>],</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>                 color<span class="op">=</span>[reason_colors[r] <span class="cf">for</span> r <span class="kw">in</span> reason_summary[<span class="st">"most_frequent_reason"</span>]], width<span class="op">=</span><span class="fl">0.52</span>)</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">"Number of Origin Airports (Total = 285)"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"Primary Cancellation Cause Across Airports"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, pad<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>ax1.set_ylim(<span class="dv">0</span>, <span class="dv">315</span>)</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>ax1.grid(axis<span class="op">=</span><span class="st">"y"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>ax1.set_axisbelow(<span class="va">True</span>)</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>ax1.spines[[<span class="st">"top"</span>, <span class="st">"right"</span>]].set_visible(<span class="va">False</span>)</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> bar, row <span class="kw">in</span> <span class="bu">zip</span>(bars_l, reason_summary.itertuples()):</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    ax1.text(bar.get_x() <span class="op">+</span> bar.get_width()<span class="op">/</span><span class="dv">2</span>, row.airport_count <span class="op">+</span> <span class="dv">6</span>,</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>             <span class="ss">f"</span><span class="sc">{</span>row<span class="sc">.</span>airport_count<span class="sc">}</span><span class="ss"> airports (</span><span class="sc">{</span>row<span class="sc">.</span>airport_count<span class="op">/</span><span class="dv">285</span><span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%)</span><span class="ch">\n</span><span class="ss">[</span><span class="sc">{</span>row<span class="sc">.</span>total_cancels<span class="sc">:,}</span><span class="ss"> cancellations]"</span>,</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>             ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"bottom"</span>, fontsize<span class="op">=</span><span class="fl">8.8</span>)</span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>top15 <span class="op">=</span> p6b.nlargest(<span class="dv">15</span>, <span class="st">"num_cancellations"</span>).iloc[::<span class="op">-</span><span class="dv">1</span>].copy()</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>top15[<span class="st">"clean_ap"</span>] <span class="op">=</span> top15[<span class="st">"airport_name"</span>].<span class="bu">apply</span>(<span class="kw">lambda</span> s: s.split(<span class="st">": "</span>)[<span class="dv">0</span>])</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>y6 <span class="op">=</span> np.arange(<span class="bu">len</span>(top15))</span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>bars_r <span class="op">=</span> ax2.barh(y6, top15[<span class="st">"num_cancellations"</span>], color<span class="op">=</span><span class="st">"#2874A6"</span>, height<span class="op">=</span><span class="fl">0.66</span>)</span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>ax2.set_yticks(y6)</span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>ax2.set_yticklabels(top15[<span class="st">"clean_ap"</span>], fontsize<span class="op">=</span><span class="fl">9.3</span>)</span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">"Cancellations from Top Reason (All Top 15 = Weather)"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"Top 15 Airports by Primary-Reason Cancellations"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, pad<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>ax2.set_xlim(<span class="dv">0</span>, <span class="dv">1750</span>)</span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>ax2.xaxis.set_major_formatter(mtick.StrMethodFormatter(<span class="st">"</span><span class="sc">{x:,.0f}</span><span class="st">"</span>))</span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>ax2.grid(axis<span class="op">=</span><span class="st">"x"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>ax2.set_axisbelow(<span class="va">True</span>)</span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>ax2.spines[[<span class="st">"top"</span>, <span class="st">"right"</span>]].set_visible(<span class="va">False</span>)</span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> bar, val <span class="kw">in</span> <span class="bu">zip</span>(bars_r, top15[<span class="st">"num_cancellations"</span>]):</span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>    ax2.text(val <span class="op">+</span> <span class="dv">22</span>, bar.get_y() <span class="op">+</span> bar.get_height()<span class="op">/</span><span class="dv">2</span>, <span class="ss">f"</span><span class="sc">{</span>val<span class="sc">:,}</span><span class="ss">"</span>,</span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>             va<span class="op">=</span><span class="st">"center"</span>, ha<span class="op">=</span><span class="st">"left"</span>, fontsize<span class="op">=</span><span class="fl">8.8</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
-<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Q6b: Winter Weather Dominated January 2025 Cancellations (16,312 Total Canceled)"</span>,</span>
-<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>             fontsize<span class="op">=</span><span class="dv">13</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, y<span class="op">=</span><span class="fl">0.98</span>)</span>
-<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>plt.tight_layout(rect<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.94</span>])</span>
-<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="daily-flight-volume-3-day-rolling-trend-q7" class="level2">
-<h2 class="anchored" data-anchor-id="daily-flight-volume-3-day-rolling-trend-q7">5. Daily Flight Volume &amp; 3-Day Rolling Trend (Q7)</h2>
-<div id="801ae8b7" class="cell" data-execution_count="6">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>p7 <span class="op">=</span> pd.read_csv(<span class="st">"data/mini_project_meyer_jacob_jm3756_p7.csv"</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>p7[<span class="st">"Date"</span>] <span class="op">=</span> pd.to_datetime(p7[<span class="st">"FlightDate"</span>])</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">11.5</span>, <span class="fl">5.2</span>))</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>ax.bar(p7[<span class="st">"Date"</span>], p7[<span class="st">"daily_flight_count"</span>], color<span class="op">=</span><span class="st">"#AED6F1"</span>, width<span class="op">=</span><span class="fl">0.72</span>,</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>       label<span class="op">=</span><span class="st">"Daily Completed Flights"</span>, alpha<span class="op">=</span><span class="fl">0.85</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>ax.plot(p7[<span class="st">"Date"</span>], p7[<span class="st">"rolling_3day_avg_flights"</span>], color<span class="op">=</span><span class="st">"#1B4F72"</span>, linewidth<span class="op">=</span><span class="fl">2.6</span>,</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        marker<span class="op">=</span><span class="st">"o"</span>, markersize<span class="op">=</span><span class="fl">4.5</span>, label<span class="op">=</span><span class="st">"3-Day Rolling Average (Current + Prior 2 Days)"</span>)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>peak <span class="op">=</span> p7.loc[p7[<span class="st">"daily_flight_count"</span>].idxmax()]</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>trough <span class="op">=</span> p7.loc[p7[<span class="st">"daily_flight_count"</span>].idxmin()]</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>ax.annotate(<span class="ss">f"Peak: </span><span class="sc">{</span>peak[<span class="st">'daily_flight_count'</span>]<span class="sc">:,}</span><span class="ch">\n</span><span class="ss">(</span><span class="sc">{</span>peak[<span class="st">'FlightDate'</span>]<span class="sc">}</span><span class="ss">)"</span>,</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            xy<span class="op">=</span>(peak[<span class="st">"Date"</span>], peak[<span class="st">"daily_flight_count"</span>]),</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>            xytext<span class="op">=</span>(peak[<span class="st">"Date"</span>] <span class="op">+</span> pd.Timedelta(days<span class="op">=</span><span class="fl">1.5</span>), peak[<span class="st">"daily_flight_count"</span>] <span class="op">+</span> <span class="dv">650</span>),</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>            arrowprops<span class="op">=</span><span class="bu">dict</span>(arrowstyle<span class="op">=</span><span class="st">"-&gt;"</span>, color<span class="op">=</span><span class="st">"#1B4F72"</span>, lw<span class="op">=</span><span class="fl">1.2</span>),</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>            fontsize<span class="op">=</span><span class="dv">9</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, color<span class="op">=</span><span class="st">"#1B4F72"</span>)</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>ax.annotate(<span class="ss">f"Storm Trough: </span><span class="sc">{</span>trough[<span class="st">'daily_flight_count'</span>]<span class="sc">:,}</span><span class="ch">\n</span><span class="ss">(</span><span class="sc">{</span>trough[<span class="st">'FlightDate'</span>]<span class="sc">}</span><span class="ss">)"</span>,</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>            xy<span class="op">=</span>(trough[<span class="st">"Date"</span>], trough[<span class="st">"daily_flight_count"</span>]),</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>            xytext<span class="op">=</span>(trough[<span class="st">"Date"</span>] <span class="op">-</span> pd.Timedelta(days<span class="op">=</span><span class="fl">4.5</span>), trough[<span class="st">"daily_flight_count"</span>] <span class="op">-</span> <span class="dv">1650</span>),</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>            arrowprops<span class="op">=</span><span class="bu">dict</span>(arrowstyle<span class="op">=</span><span class="st">"-&gt;"</span>, color<span class="op">=</span><span class="st">"#B03A2E"</span>, lw<span class="op">=</span><span class="fl">1.2</span>),</span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>            fontsize<span class="op">=</span><span class="dv">9</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, color<span class="op">=</span><span class="st">"#B03A2E"</span>)</span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Number of Completed Flights"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Q7: Daily Flight Volume &amp; 3-Day Moving Average — January 2025"</span>,</span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>             fontsize<span class="op">=</span><span class="fl">12.5</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, pad<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">11500</span>, <span class="dv">21500</span>)</span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>ax.yaxis.set_major_formatter(mtick.StrMethodFormatter(<span class="st">"</span><span class="sc">{x:,.0f}</span><span class="st">"</span>))</span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>ax.grid(axis<span class="op">=</span><span class="st">"y"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>ax.set_axisbelow(<span class="va">True</span>)</span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>ax.spines[[<span class="st">"top"</span>, <span class="st">"right"</span>]].set_visible(<span class="va">False</span>)</span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"upper right"</span>, frameon<span class="op">=</span><span class="va">True</span>, facecolor<span class="op">=</span><span class="st">"white"</span>, edgecolor<span class="op">=</span><span class="st">"#DDDDDD"</span>)</span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>plt.xticks(p7[<span class="st">"Date"</span>][::<span class="dv">2</span>], [d.strftime(<span class="st">"%b </span><span class="sc">%d</span><span class="st">"</span>) <span class="cf">for</span> d <span class="kw">in</span> p7[<span class="st">"Date"</span>][::<span class="dv">2</span>]], rotation<span class="op">=</span><span class="dv">35</span>, ha<span class="op">=</span><span class="st">"right"</span>)</span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
+<section id="summary-of-practical-takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="summary-of-practical-takeaways">Summary of Practical Takeaways</h2>
+<ul>
+<li><strong>Book Mid-Week for Capacity &amp; Flexibility:</strong> Tuesday (<strong>15,390 flights/day</strong>) and Saturday (<strong>15,574 flights/day</strong>) offer the lowest network congestion, giving travelers substantially better rebooking inventory than peak Thursday/Sunday banks (~17,800 flights/day).</li>
+<li><strong>Pad Winter Connections Through Sun Belt Hubs:</strong> January 2025 demonstrates that Southern mega-hubs (<code>DFW</code>, <code>ATL</code>, <code>CLT</code>, <code>IAH</code>) experience acute cancellation spikes during winter weather events—making longer connection buffers or nonstop routings especially valuable during peak winter months.</li>
+<li><strong>Account for Spoke vs.&nbsp;Carrier Risk:</strong> Point-to-point carriers like Southwest (<code>WN</code>) exhibited tighter worst-case delay ceilings (12.0 hours) and lower worst-station averages (18.4 min) than hub-and-spoke carriers reliant on regional feeder networks (<code>AA</code>, <code>MQ</code>, <code>OH</code>).</li>
+</ul>
 
 
 </section>

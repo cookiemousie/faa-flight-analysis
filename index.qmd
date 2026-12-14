@@ -9,16 +9,25 @@ authors:
 title-block-banner: "#29891895"
 title-block-banner-color: "black"
 
-format: 
-    html:
-        df-print: kable
-        toc: true
-        code-fold: true
+
 ---
 
 ## Executive Snapshot
 
-In January 2025, U.S. reporting carriers scheduled **539,747 domestic flights**, completing **523,435** and canceling **16,312 (3.02%)**. Three operational patterns define the month: extreme positive skewness in departure delays, severe winter-weather disruptions across Southern and Mid-Atlantic hubs, and strong weekly schedule cyclicality.
+## Executive Overview
+
+In January 2025, U.S. reporting carriers scheduled **539,747 domestic flights**, completing **523,435** and canceling **16,312 (3.02%)**. While headline completion rates exceeded 96%, aggregating the network masks sharp operational vulnerabilities. Combining SQL aggregations across carrier, airport, and daily timelines reveals **four core takeaways** for travelers and aviation planners:
+
+1. **Schedule risk is profoundly asymmetric:** Carriers cap early departures within a tight 22–50 minute window, whereas worst-case departure delays stretch up to **55 hours**—with American Airlines and its regional partners experiencing the longest single-flight disruptions.
+2. **Average delay extremes cluster at low-frequency spokes, not mega-hubs:** A carrier's worst-performing origin airport is typically a regional or seasonal spoke (such as Santa Maria, CA or Missoula, MT) where limited recovery aircraft amplify disruptions.
+3. **Winter weather paralyzed Southern and Mid-Atlantic hubs:** Weather drove the majority of cancellations at **95.1% of affected airports** (271 of 285), hitting major connecting hubs like **Dallas/Fort Worth (`DFW`)** and **Atlanta (`ATL`)** hardest.
+4. **Rolling averages separate calendar quirks from storm shocks:** Smoothing daily volume over a 3-day window filters out recurring Tuesday/Saturday schedule dips to isolate the post-New Year travel surge and two distinct mid- and late-January winter storm troughs.
+
+::: {.callout-important appearance="simple"}
+### January 2025 Network Benchmarks (Queries 4 & 6a)
+* **Total Canceled Flights (Q6a):** **16,312 flights** canceled out of 539,747 scheduled (**3.02%** network cancellation rate).
+* **Worst Overall Origin Airport (Q4):** **Santa Maria Public / Capt. G. Allan Hancock Field (`SMX`)** posted the highest average departure delay at **108.56 minutes** (1.81 hours, treating early departures as 0 minutes).
+:::
 
 
 
@@ -40,9 +49,15 @@ p7 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p7.csv')
 ```
 
 
-## 1. Carrier Schedule Tail Risk: Multi-Day Delays vs. Early Departures (Q1 & Q2)
+## 1. Asymmetric Schedule Tail Risk: Multi-Day Delays vs. Early Departures
+
+Commercial airline schedules operate under a structural asymmetry. Flights cannot depart arbitrarily early without stranding connecting passengers and violating gate or crew windows. Consequently, across all 14 reporting carriers in January 2025 (**Query 2**), the earliest single departure ahead of schedule ranged narrowly from **22 minutes** (Envoy Air) to **50 minutes** (United Airlines), with an industry mean of **32.9 minutes**.
+
+On the delay side, however, cascading mechanical faults, crew duty-time expirations, and winter weather create extreme positive skewness. Every reporting carrier experienced at least one departure delayed by **12 hours or more**, led by **American Airlines (3,298 minutes / 55.0 hours)** and its wholly owned regional subsidiaries **Envoy Air (2,983 minutes / 49.7 hours)** and **PSA Airlines (1,814 minutes / 30.2 hours)**. By contrast, point-to-point carrier **Southwest Airlines** contained its worst single departure delay to **721 minutes (12.0 hours)**—less than a quarter of American's maximum.
 
 ```{python}
+#| label: fig-carrier-extremes
+#| fig-cap: "Comparison of worst single departure delay (Q1) and earliest departure ahead of schedule (Q2) across all 14 U.S. reporting carriers in January 2025."
 
 plt.rcParams['axes.edgecolor'] = '#CCCCCC'
 plt.rcParams['axes.linewidth'] = 0.8
@@ -95,44 +110,15 @@ plt.tight_layout(rect=[0, 0, 1, 0.94])
 plt.show()
 ```
 
-## 2. Flight Volume by Day of Week (Q3)
+
+For travelers booking winter itineraries, schedule buffers must account for heavy right-tail risk rather than average performance—particularly when connecting between mainline carriers and regional feeders on tight layovers.
 
 
-```{python}
+## 2. Spoke Vulnerability: Where Each Carrier Struggles Most
 
-day_order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-occ_jan2025 = {"Monday": 4, "Tuesday": 4, "Wednesday": 5, "Thursday": 5,
-               "Friday": 5, "Saturday": 4, "Sunday": 4}
+While **Query 4** identifies **Santa Maria Public (`SMX`)** as the single worst origin airport across the entire network (**108.56 minutes** average delay when early departures are floored at zero), breaking down each airline's worst-performing origin airport (**Query 5**) shows *why* smaller stations dominate average delay rankings.
 
-df_p3 = p3.set_index("day_of_week").loc[day_order].reset_index()
-df_p3["avg_per_day"] = df_p3["num_flights"] / df_p3["day_of_week"].map(occ_jan2025)
-
-fig, ax = plt.subplots(figsize=(9.5, 5.2))
-colors_p3 = ["#1B4F72" if r <= 3 else "#5DADE2" for r in df_p3["flight_rank"]]
-bars = ax.bar(df_p3["day_of_week"], df_p3["num_flights"], color=colors_p3, width=0.6)
-
-ax.set_ylabel("Total Completed Flights", fontweight="bold")
-ax.set_title("Q3: Completed Flights by Day of Week — January 2025\n(Darker bars denote 5-occurrence days in Jan 2025; lighter bars occurred 4 times)",
-             fontsize=11.5, fontweight="bold", pad=12)
-ax.set_ylim(0, 104000)
-ax.yaxis.set_major_formatter(mtick.StrMethodFormatter("{x:,.0f}"))
-ax.grid(axis="y", linestyle="--", alpha=0.4)
-ax.set_axisbelow(True)
-ax.spines[["top", "right"]].set_visible(False)
-
-for bar, row in zip(bars, df_p3.itertuples()):
-    ax.text(bar.get_x() + bar.get_width()/2, row.num_flights + 1800,
-            f"Rank #{row.flight_rank}\n{row.num_flights:,}\n({row.avg_per_day:,.0f}/day)",
-            ha="center", va="bottom", fontsize=8.8)
-
-plt.tight_layout()
-plt.show()
-
-
-```
-
-
-## 3. Worst-Performing Origin Airport per Carrier (Q5)
+Across the 14 carriers, worst-airport average delays span more than a twenty-fold range—from **379.67 minutes (6.3 hours)** for **American Airlines at Missoula, MT (`MSO`)** and **287.00 minutes** for **SkyWest at Sarasota/Bradenton, FL (`SRQ`)**, down to just **18.40 minutes** for **Southwest Airlines at Hayden/Steamboat Springs, CO (`HDN`)** (median across carriers: **84.14 minutes**). Notice how **Allegiant Air's** worst station is **Santa Maria (`SMX`) at 103.44 minutes**, directly linking Query 5 back to Query 4's overall airport leader *(with the slight difference between 108.56 and 103.44 reflecting Query 4's zero-floor adjustment for early departures)*.
 
 ```{python}
 
@@ -175,12 +161,22 @@ plt.tight_layout()
 plt.show()
 ```
 
+High-frequency fortress hubs maintain spare aircraft and reserve crews that absorb irregular operations. Outstations and leisure spokes (`MSO`, `SRQ`, `SMX`) often see only a handful of weekly flights—meaning a single winter storm or mechanical swap severely skews monthly reliability.
 
-## 4. Flight Cancellation Drivers & Hub Impact (Q6a & Q6b)
+
+
+## 3. Winter Weather Paralyzed Southern & Mid-Atlantic Hubs
+
+When delays become unrecoverable, carriers cancel flights to reset aircraft and crew rotations. In January 2025, **16,312 flights** were canceled across **285 origin airports** (**Queries 6a & 6b**). Evaluating each airport's single most frequent cancellation cause reveals an overwhelming national driver: **Weather was the #1 cancellation cause at 271 of 285 airports (95.1%)**, generating **14,316** primary-cause cancellations. By comparison, **Carrier** issues led at only 10 low-volume airports (26 cancellations total), and **National Air System (NAS)** constraints led at just 4 airports (7 cancellations).
+
+Geographically, the top 15 airports hit hardest by weather cancellations reveal a striking pattern: **Southern and Mid-Atlantic connecting hubs suffered far more cancellations than northern snowbelt airports.** **Dallas/Fort Worth (`DFW`, 1,522)** and **Atlanta (`ATL`, 1,064)** alone accounted for more than 2,500 weather-driven cancellations, followed by **Washington Reagan (`DCA`, 718)**, **Charlotte (`CLT`, 705)**, and **Houston Intercontinental (`IAH`, 500)**—with secondary metro fields **Dallas Love Field (`DAL`, 277)** and **Houston Hobby (`HOU`, 250)** also ranking in the top 15.
 
 ```{python}
+#| label: fig-cancellations
+#| fig-cap: "Primary cancellation cause across all 285 airports with cancellations (left) and the top 15 airports ranked by primary-cause cancellations (right) in January 2025 (Q6b)."
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.8), gridspec_kw={"width_ratios": [0.85, 1.35]})
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.8), gridspec_kw={"width_ratios": [0.85, 1.35]})
+fig.patch.set_facecolor("white")
 
 reason_summary = (p6b.groupby("most_frequent_reason")
                      .agg(airport_count=("airport_name", "count"),
@@ -191,9 +187,9 @@ reason_summary = (p6b.groupby("most_frequent_reason")
 reason_colors = {"Weather": "#2874A6", "Carrier": "#D35400", "National Air System": "#7F8C8D"}
 bars_l = ax1.bar(reason_summary["most_frequent_reason"], reason_summary["airport_count"],
                  color=[reason_colors[r] for r in reason_summary["most_frequent_reason"]], width=0.52)
-ax1.set_ylabel("Number of Origin Airports (Total = 285)", fontweight="bold")
-ax1.set_title("Primary Cancellation Cause Across Airports", fontweight="bold", pad=10)
-ax1.set_ylim(0, 315)
+ax1.set_ylabel("Number of Origin Airports (Total = 285)", fontweight="bold", color="#333333")
+ax1.set_title("Primary Cancellation Cause Across Airports", fontweight="bold", color="#111111", pad=10)
+ax1.set_ylim(0, 318)
 ax1.grid(axis="y", linestyle="--", alpha=0.4)
 ax1.set_axisbelow(True)
 ax1.spines[["top", "right"]].set_visible(False)
@@ -201,17 +197,35 @@ ax1.spines[["top", "right"]].set_visible(False)
 for bar, row in zip(bars_l, reason_summary.itertuples()):
     ax1.text(bar.get_x() + bar.get_width()/2, row.airport_count + 6,
              f"{row.airport_count} airports ({row.airport_count/285*100:.1f}%)\n[{row.total_cancels:,} cancellations]",
-             ha="center", va="bottom", fontsize=8.8)
+             ha="center", va="bottom", fontsize=8.8, color="#222222")
+
+airport_label_map = {
+    "Dallas/Fort Worth, TX: Dallas/Fort Worth International": "Dallas/Fort Worth (DFW)",
+    "Atlanta, GA: Hartsfield-Jackson Atlanta International": "Atlanta (ATL)",
+    "Washington, DC: Ronald Reagan Washington National": "Washington Reagan (DCA)",
+    "Charlotte, NC: Charlotte Douglas International": "Charlotte (CLT)",
+    "Houston, TX: George Bush Intercontinental/Houston": "Houston Intercontinental (IAH)",
+    "New Orleans, LA: Louis Armstrong New Orleans International": "New Orleans (MSY)",
+    "Chicago, IL: Chicago O'Hare International": "Chicago O'Hare (ORD)",
+    "St. Louis, MO: St Louis Lambert International": "St. Louis (STL)",
+    "New York, NY: LaGuardia": "New York LaGuardia (LGA)",
+    "Nashville, TN: Nashville International": "Nashville (BNA)",
+    "Baltimore, MD: Baltimore/Washington International Thurgood Marshall": "Baltimore/Washington (BWI)",
+    "Denver, CO: Denver International": "Denver (DEN)",
+    "Kansas City, MO: Kansas City International": "Kansas City (MCI)",
+    "Dallas, TX: Dallas Love Field": "Dallas Love Field (DAL)",
+    "Houston, TX: William P Hobby": "Houston Hobby (HOU)"
+}
 
 top15 = p6b.nlargest(15, "num_cancellations").iloc[::-1].copy()
-top15["clean_ap"] = top15["airport_name"].apply(lambda s: s.split(": ")[0])
+top15["clean_ap"] = top15["airport_name"].map(airport_label_map).fillna(top15["airport_name"])
 
 y6 = np.arange(len(top15))
 bars_r = ax2.barh(y6, top15["num_cancellations"], color="#2874A6", height=0.66)
 ax2.set_yticks(y6)
-ax2.set_yticklabels(top15["clean_ap"], fontsize=9.3)
-ax2.set_xlabel("Cancellations from Top Reason (All Top 15 = Weather)", fontweight="bold")
-ax2.set_title("Top 15 Airports by Primary-Reason Cancellations", fontweight="bold", pad=10)
+ax2.set_yticklabels(top15["clean_ap"], fontsize=9.3, color="#222222")
+ax2.set_xlabel("Cancellations from Top Reason (All Top 15 = Weather)", fontweight="bold", color="#333333")
+ax2.set_title("Top 15 Airports by Primary-Reason Cancellations", fontweight="bold", color="#111111", pad=10)
 ax2.set_xlim(0, 1750)
 ax2.xaxis.set_major_formatter(mtick.StrMethodFormatter("{x:,.0f}"))
 ax2.grid(axis="x", linestyle="--", alpha=0.4)
@@ -220,20 +234,67 @@ ax2.spines[["top", "right"]].set_visible(False)
 
 for bar, val in zip(bars_r, top15["num_cancellations"]):
     ax2.text(val + 22, bar.get_y() + bar.get_height()/2, f"{val:,}",
-             va="center", ha="left", fontsize=8.8, fontweight="bold")
+             va="center", ha="left", fontsize=8.8, fontweight="bold", color="#222222")
 
 fig.suptitle("Q6b: Winter Weather Dominated January 2025 Cancellations (16,312 Total Canceled)",
-             fontsize=13, fontweight="bold", y=0.98)
+             fontsize=13, fontweight="bold", color="#111111", y=0.98)
 plt.tight_layout(rect=[0, 0, 1, 0.94])
 plt.show()
-
 ```
 
-## 5. Daily Flight Volume & 3-Day Rolling Trend (Q7)
+
+Northern hubs like Chicago (`ORD`) and Denver (`DEN`) maintain massive snow-removal fleets and multi-pad de-icing infrastructure. When January ice and snow storms push into the Sun Belt and Gulf Coast (`DFW`, `ATL`, `CLT`, `IAH`, `MSY`), limited de-icing throughput triggers nationwide network shutdowns across mega-hubs.
+
+
+
+## 4. Weekly Schedule Cadence & Storm Shocks Across January
+
+Analyzing completed flight volume by day of the week (**Query 3**) highlights both airline scheduling strategy and a subtle calendar effect. In raw totals, **Thursday (89,192 flights, Rank #1)**, **Friday (88,487, Rank #2)**, and **Wednesday (79,861, Rank #3)** lead the month, while **Saturday (62,298, Rank #6)** and **Tuesday (61,560, Rank #7)** sit at the bottom.
+
+Because January 2025 began on a Wednesday, **Wednesday, Thursday, and Friday each occurred five times**, whereas the remaining days occurred four times. Normalizing by day-of-week occurrence sharpens the operational picture: **Thursday (17,838/day)**, **Sunday (17,806/day)**, **Monday (17,703/day)**, and **Friday (17,697/day)** form a high-demand business-and-weekend travel tier, while **Tuesday (15,390/day)** and **Saturday (15,574/day)** run roughly **13% lighter**. Meanwhile, Wednesday's per-day average (**15,972/day**) was depressed because New Year's Day (Jan 1) fell on a Wednesday.
+
 
 ```{python}
+#| label: fig-weekday-volume
+#| fig-cap: "Completed flight volume by day of week in January 2025 (Q3), annotated with rank, monthly total, and per-day average adjusted for 4- vs. 5-occurrence calendar days."
 
-p7 = pd.read_csv("data/mini_project_meyer_jacob_jm3756_p7.csv")
+day_order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+occ_jan2025 = {"Monday": 4, "Tuesday": 4, "Wednesday": 5, "Thursday": 5,
+               "Friday": 5, "Saturday": 4, "Sunday": 4}
+
+df_p3 = p3.set_index("day_of_week").loc[day_order].reset_index()
+df_p3["avg_per_day"] = df_p3["num_flights"] / df_p3["day_of_week"].map(occ_jan2025)
+
+fig, ax = plt.subplots(figsize=(9.5, 5.2))
+colors_p3 = ["#1B4F72" if r <= 3 else "#5DADE2" for r in df_p3["flight_rank"]]
+bars = ax.bar(df_p3["day_of_week"], df_p3["num_flights"], color=colors_p3, width=0.6)
+
+ax.set_ylabel("Total Completed Flights", fontweight="bold")
+ax.set_title("Q3: Completed Flights by Day of Week — January 2025\n(Darker bars denote 5-occurrence days in Jan 2025; lighter bars occurred 4 times)",
+             fontsize=11.5, fontweight="bold", pad=12)
+ax.set_ylim(0, 104000)
+ax.yaxis.set_major_formatter(mtick.StrMethodFormatter("{x:,.0f}"))
+ax.grid(axis="y", linestyle="--", alpha=0.4)
+ax.set_axisbelow(True)
+ax.spines[["top", "right"]].set_visible(False)
+
+for bar, row in zip(bars, df_p3.itertuples()):
+    ax.text(bar.get_x() + bar.get_width()/2, row.num_flights + 1800,
+            f"Rank #{row.flight_rank}\n{row.num_flights:,}\n({row.avg_per_day:,.0f}/day)",
+            ha="center", va="bottom", fontsize=8.8)
+
+plt.tight_layout()
+plt.show()
+```
+
+
+
+Plotting all 31 days alongside a **3-day rolling average** (**Query 7**, combining each day with the prior two days) bridges weekly schedule structure and the winter storm cancellations seen in Query 6b:
+
+```{python}
+#| label: fig-rolling-flights
+#| fig-cap: "Daily completed flights and 3-day rolling average across January 2025 (Q7), highlighting the post-holiday peak and two major winter storm disruptions."
+
 p7["Date"] = pd.to_datetime(p7["FlightDate"])
 
 fig, ax = plt.subplots(figsize=(11.5, 5.2))
@@ -273,8 +334,8 @@ plt.show()
 ```
 
 
+## Summary of Practical Takeaways
 
-
-```{python}
-
-```
+* **Book Mid-Week for Capacity & Flexibility:** Tuesday (**15,390 flights/day**) and Saturday (**15,574 flights/day**) offer the lowest network congestion, giving travelers substantially better rebooking inventory than peak Thursday/Sunday banks (~17,800 flights/day).
+* **Pad Winter Connections Through Sun Belt Hubs:** January 2025 demonstrates that Southern mega-hubs (`DFW`, `ATL`, `CLT`, `IAH`) experience acute cancellation spikes during winter weather events—making longer connection buffers or nonstop routings especially valuable during peak winter months.
+* **Account for Spoke vs. Carrier Risk:** Point-to-point carriers like Southwest (`WN`) exhibited tighter worst-case delay ceilings (12.0 hours) and lower worst-station averages (18.4 min) than hub-and-spoke carriers reliant on regional feeder networks (`AA`, `MQ`, `OH`).

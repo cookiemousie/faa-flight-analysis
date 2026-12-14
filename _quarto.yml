@@ -4,7 +4,8 @@ project:
 
 execute:
   dir: project
-  echo: true        #Hides raw Python/R code on the final webpage if false
+  echo: false
+  warning: false
 
 website:
   title: "U.S. Airline On-Time Performance Analysis for January 2025"
@@ -17,4 +18,3 @@ format:
   html:
     theme: cosmo
     toc: true
-    code-fold: true
