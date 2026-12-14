@@ -23,6 +23,7 @@ In January 2025, U.S. reporting carriers scheduled **539,747 domestic flights**,
 
 
 ```{python}
+#| label: load-data-and-imports
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -94,20 +95,184 @@ plt.tight_layout(rect=[0, 0, 1, 0.94])
 plt.show()
 ```
 
-```
-
-```{python}
-
-```
-
-```{python}
-
-```
+## 2. Flight Volume by Day of Week (Q3)
 
 
 ```{python}
 
+day_order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+occ_jan2025 = {"Monday": 4, "Tuesday": 4, "Wednesday": 5, "Thursday": 5,
+               "Friday": 5, "Saturday": 4, "Sunday": 4}
+
+df_p3 = p3.set_index("day_of_week").loc[day_order].reset_index()
+df_p3["avg_per_day"] = df_p3["num_flights"] / df_p3["day_of_week"].map(occ_jan2025)
+
+fig, ax = plt.subplots(figsize=(9.5, 5.2))
+colors_p3 = ["#1B4F72" if r <= 3 else "#5DADE2" for r in df_p3["flight_rank"]]
+bars = ax.bar(df_p3["day_of_week"], df_p3["num_flights"], color=colors_p3, width=0.6)
+
+ax.set_ylabel("Total Completed Flights", fontweight="bold")
+ax.set_title("Q3: Completed Flights by Day of Week — January 2025\n(Darker bars denote 5-occurrence days in Jan 2025; lighter bars occurred 4 times)",
+             fontsize=11.5, fontweight="bold", pad=12)
+ax.set_ylim(0, 104000)
+ax.yaxis.set_major_formatter(mtick.StrMethodFormatter("{x:,.0f}"))
+ax.grid(axis="y", linestyle="--", alpha=0.4)
+ax.set_axisbelow(True)
+ax.spines[["top", "right"]].set_visible(False)
+
+for bar, row in zip(bars, df_p3.itertuples()):
+    ax.text(bar.get_x() + bar.get_width()/2, row.num_flights + 1800,
+            f"Rank #{row.flight_rank}\n{row.num_flights:,}\n({row.avg_per_day:,.0f}/day)",
+            ha="center", va="bottom", fontsize=8.8)
+
+plt.tight_layout()
+plt.show()
+
+
 ```
+
+
+## 3. Worst-Performing Origin Airport per Carrier (Q5)
+
+```{python}
+
+df_p5 = p5.sort_values("avg_departure_delay_min", ascending=True).copy()
+
+def short_airport(s):
+    city, name = s.split(": ", 1)
+    name = (name.replace(" International", "")
+                .replace(" Regional", "")
+                .replace("Public/Capt. G. Allan Hancock Field", "Public (SMX)")
+                .replace("George Bush Intercontinental/Houston", "George Bush Intercontinental")
+                .replace("Wilkes Barre Scranton", "Wilkes-Barre/Scranton"))
+    return f"{city} — {name}"
+
+df_p5["label"] = df_p5.apply(
+    lambda r: f"{clean_airline(r['airline_name'])}  |  {short_airport(r['airport_name'])}", axis=1
+)
+
+fig, ax = plt.subplots(figsize=(11.5, 6.2))
+y5 = np.arange(len(df_p5))
+colors_p5 = ["#B03A2E" if v >= 200 else ("#E67E22" if v >= 100 else "#2E86C1")
+             for v in df_p5["avg_departure_delay_min"]]
+
+bars5 = ax.barh(y5, df_p5["avg_departure_delay_min"], color=colors_p5, height=0.65)
+ax.set_yticks(y5)
+ax.set_yticklabels(df_p5["label"], fontsize=9.3)
+ax.set_xlabel("Average Departure Delay (Minutes)", fontweight="bold")
+ax.set_title("Q5: Worst-Performing Origin Airport for Each Reporting Carrier (Jan 2025)",
+             fontsize=12.5, fontweight="bold", pad=12)
+ax.set_xlim(0, 435)
+ax.grid(axis="x", linestyle="--", alpha=0.4)
+ax.set_axisbelow(True)
+ax.spines[["top", "right"]].set_visible(False)
+
+for bar, val in zip(bars5, df_p5["avg_departure_delay_min"]):
+    ax.text(val + 5, bar.get_y() + bar.get_height()/2, f"{val:.2f} min",
+            va="center", ha="left", fontsize=9, fontweight="bold")
+
+plt.tight_layout()
+plt.show()
+```
+
+
+## 4. Flight Cancellation Drivers & Hub Impact (Q6a & Q6b)
+
+```{python}
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.8), gridspec_kw={"width_ratios": [0.85, 1.35]})
+
+reason_summary = (p6b.groupby("most_frequent_reason")
+                     .agg(airport_count=("airport_name", "count"),
+                          total_cancels=("num_cancellations", "sum"))
+                     .sort_values("airport_count", ascending=False)
+                     .reset_index())
+
+reason_colors = {"Weather": "#2874A6", "Carrier": "#D35400", "National Air System": "#7F8C8D"}
+bars_l = ax1.bar(reason_summary["most_frequent_reason"], reason_summary["airport_count"],
+                 color=[reason_colors[r] for r in reason_summary["most_frequent_reason"]], width=0.52)
+ax1.set_ylabel("Number of Origin Airports (Total = 285)", fontweight="bold")
+ax1.set_title("Primary Cancellation Cause Across Airports", fontweight="bold", pad=10)
+ax1.set_ylim(0, 315)
+ax1.grid(axis="y", linestyle="--", alpha=0.4)
+ax1.set_axisbelow(True)
+ax1.spines[["top", "right"]].set_visible(False)
+
+for bar, row in zip(bars_l, reason_summary.itertuples()):
+    ax1.text(bar.get_x() + bar.get_width()/2, row.airport_count + 6,
+             f"{row.airport_count} airports ({row.airport_count/285*100:.1f}%)\n[{row.total_cancels:,} cancellations]",
+             ha="center", va="bottom", fontsize=8.8)
+
+top15 = p6b.nlargest(15, "num_cancellations").iloc[::-1].copy()
+top15["clean_ap"] = top15["airport_name"].apply(lambda s: s.split(": ")[0])
+
+y6 = np.arange(len(top15))
+bars_r = ax2.barh(y6, top15["num_cancellations"], color="#2874A6", height=0.66)
+ax2.set_yticks(y6)
+ax2.set_yticklabels(top15["clean_ap"], fontsize=9.3)
+ax2.set_xlabel("Cancellations from Top Reason (All Top 15 = Weather)", fontweight="bold")
+ax2.set_title("Top 15 Airports by Primary-Reason Cancellations", fontweight="bold", pad=10)
+ax2.set_xlim(0, 1750)
+ax2.xaxis.set_major_formatter(mtick.StrMethodFormatter("{x:,.0f}"))
+ax2.grid(axis="x", linestyle="--", alpha=0.4)
+ax2.set_axisbelow(True)
+ax2.spines[["top", "right"]].set_visible(False)
+
+for bar, val in zip(bars_r, top15["num_cancellations"]):
+    ax2.text(val + 22, bar.get_y() + bar.get_height()/2, f"{val:,}",
+             va="center", ha="left", fontsize=8.8, fontweight="bold")
+
+fig.suptitle("Q6b: Winter Weather Dominated January 2025 Cancellations (16,312 Total Canceled)",
+             fontsize=13, fontweight="bold", y=0.98)
+plt.tight_layout(rect=[0, 0, 1, 0.94])
+plt.show()
+
+```
+
+## 5. Daily Flight Volume & 3-Day Rolling Trend (Q7)
+
+```{python}
+
+p7 = pd.read_csv("data/mini_project_meyer_jacob_jm3756_p7.csv")
+p7["Date"] = pd.to_datetime(p7["FlightDate"])
+
+fig, ax = plt.subplots(figsize=(11.5, 5.2))
+ax.bar(p7["Date"], p7["daily_flight_count"], color="#AED6F1", width=0.72,
+       label="Daily Completed Flights", alpha=0.85)
+ax.plot(p7["Date"], p7["rolling_3day_avg_flights"], color="#1B4F72", linewidth=2.6,
+        marker="o", markersize=4.5, label="3-Day Rolling Average (Current + Prior 2 Days)")
+
+peak = p7.loc[p7["daily_flight_count"].idxmax()]
+trough = p7.loc[p7["daily_flight_count"].idxmin()]
+
+ax.annotate(f"Peak: {peak['daily_flight_count']:,}\n({peak['FlightDate']})",
+            xy=(peak["Date"], peak["daily_flight_count"]),
+            xytext=(peak["Date"] + pd.Timedelta(days=1.5), peak["daily_flight_count"] + 650),
+            arrowprops=dict(arrowstyle="->", color="#1B4F72", lw=1.2),
+            fontsize=9, fontweight="bold", color="#1B4F72")
+
+ax.annotate(f"Storm Trough: {trough['daily_flight_count']:,}\n({trough['FlightDate']})",
+            xy=(trough["Date"], trough["daily_flight_count"]),
+            xytext=(trough["Date"] - pd.Timedelta(days=4.5), trough["daily_flight_count"] - 1650),
+            arrowprops=dict(arrowstyle="->", color="#B03A2E", lw=1.2),
+            fontsize=9, fontweight="bold", color="#B03A2E")
+
+ax.set_ylabel("Number of Completed Flights", fontweight="bold")
+ax.set_title("Q7: Daily Flight Volume & 3-Day Moving Average — January 2025",
+             fontsize=12.5, fontweight="bold", pad=12)
+ax.set_ylim(11500, 21500)
+ax.yaxis.set_major_formatter(mtick.StrMethodFormatter("{x:,.0f}"))
+ax.grid(axis="y", linestyle="--", alpha=0.4)
+ax.set_axisbelow(True)
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#DDDDDD")
+
+plt.xticks(p7["Date"][::2], [d.strftime("%b %d") for d in p7["Date"][::2]], rotation=35, ha="right")
+plt.tight_layout()
+plt.show()
+```
+
+
 
 
 ```{python}
