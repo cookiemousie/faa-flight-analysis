@@ -4,7 +4,7 @@ project:
 
 execute:
   dir: project
-  echo: false
+  echo: true
   warning: false
 
 website:
@@ -18,3 +18,5 @@ format:
   html:
     theme: cosmo
     toc: true
+    code-fold: true
+    code-summary: "Show Python Code"
