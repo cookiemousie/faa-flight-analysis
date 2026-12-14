@@ -114,7 +114,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
       .quarto-title-block .quarto-title-banner {
         color: black;
-background: #29891895;
+background: #0b40b195;
       }
 </style>
 
@@ -188,8 +188,10 @@ background: #29891895;
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#executive-snapshot" id="toc-executive-snapshot" class="nav-link active" data-scroll-target="#executive-snapshot">Executive Snapshot</a></li>
-  <li><a href="#executive-overview" id="toc-executive-overview" class="nav-link" data-scroll-target="#executive-overview">Executive Overview</a></li>
+  <li><a href="#executive-overview" id="toc-executive-overview" class="nav-link active" data-scroll-target="#executive-overview">Executive Overview</a>
+  <ul class="collapse">
+  <li><a href="#january-2025-network-benchmarks-queries-4-6a" id="toc-january-2025-network-benchmarks-queries-4-6a" class="nav-link" data-scroll-target="#january-2025-network-benchmarks-queries-4-6a">January 2025 Network Benchmarks (Queries 4 &amp; 6a)</a></li>
+  </ul></li>
   <li><a href="#asymmetric-schedule-tail-risk-multi-day-delays-vs.-early-departures" id="toc-asymmetric-schedule-tail-risk-multi-day-delays-vs.-early-departures" class="nav-link" data-scroll-target="#asymmetric-schedule-tail-risk-multi-day-delays-vs.-early-departures">1. Asymmetric Schedule Tail Risk: Multi-Day Delays vs.&nbsp;Early Departures</a></li>
   <li><a href="#spoke-vulnerability-where-each-carrier-struggles-most" id="toc-spoke-vulnerability-where-each-carrier-struggles-most" class="nav-link" data-scroll-target="#spoke-vulnerability-where-each-carrier-struggles-most">2. Spoke Vulnerability: Where Each Carrier Struggles Most</a></li>
   <li><a href="#winter-weather-paralyzed-southern-mid-atlantic-hubs" id="toc-winter-weather-paralyzed-southern-mid-atlantic-hubs" class="nav-link" data-scroll-target="#winter-weather-paralyzed-southern-mid-atlantic-hubs">3. Winter Weather Paralyzed Southern &amp; Mid-Atlantic Hubs</a></li>
@@ -205,34 +207,21 @@ background: #29891895;
 
 
 
-<section id="executive-snapshot" class="level2">
-<h2 class="anchored" data-anchor-id="executive-snapshot">Executive Snapshot</h2>
-</section>
 <section id="executive-overview" class="level2">
 <h2 class="anchored" data-anchor-id="executive-overview">Executive Overview</h2>
 <p>In January 2025, U.S. reporting carriers scheduled <strong>539,747 domestic flights</strong>, completing <strong>523,435</strong> and canceling <strong>16,312 (3.02%)</strong>. While headline completion rates exceeded 96%, aggregating the network masks sharp operational vulnerabilities. Combining SQL aggregations across carrier, airport, and daily timelines reveals <strong>four core takeaways</strong> for travelers and aviation planners:</p>
 <ol type="1">
-<li><strong>Schedule risk is profoundly asymmetric:</strong> Carriers cap early departures within a tight 22–50 minute window, whereas worst-case departure delays stretch up to <strong>55 hours</strong>—with American Airlines and its regional partners experiencing the longest single-flight disruptions.</li>
-<li><strong>Average delay extremes cluster at low-frequency spokes, not mega-hubs:</strong> A carrier’s worst-performing origin airport is typically a regional or seasonal spoke (such as Santa Maria, CA or Missoula, MT) where limited recovery aircraft amplify disruptions.</li>
-<li><strong>Winter weather paralyzed Southern and Mid-Atlantic hubs:</strong> Weather drove the majority of cancellations at <strong>95.1% of affected airports</strong> (271 of 285), hitting major connecting hubs like <strong>Dallas/Fort Worth (<code>DFW</code>)</strong> and <strong>Atlanta (<code>ATL</code>)</strong> hardest.</li>
-<li><strong>Rolling averages separate calendar quirks from storm shocks:</strong> Smoothing daily volume over a 3-day window filters out recurring Tuesday/Saturday schedule dips to isolate the post-New Year travel surge and two distinct mid- and late-January winter storm troughs.</li>
+<li>Schedule risk is profoundly asymmetric with carriers cap early departures within a tight 22–50 minute window, whereas worst-case departure delays stretch up to <strong>55 hours</strong>—with American Airlines and its regional partners experiencing the longest single-flight disruptions.</li>
+<li>Low frequency spokes have higher average delays comapred to mega hubs. A carrier’s worst-performing origin airport is typically a regional or seasonal spoke (such as Santa Maria, CA or Missoula, MT) where limited recovery aircraft amplify disruptions.</li>
+<li>The January 2025 storm paralyzed Southern and Mid-Atlantic hubs. Weather drove the majority of cancellations at <strong>95.1% of affected airports</strong> (271 of 285), hitting major connecting hubs like <strong>Dallas/Fort Worth (<code>DFW</code>)</strong> and <strong>Atlanta (<code>ATL</code>)</strong> hardest.</li>
+<li>Looking at rolling averages helps separate calendar quirks from storm shocks that we see. Smoothing daily volume over a 3-day window filters out recurring Tuesday/Saturday schedule dips to isolate the post-New Year travel surge and two distinct mid- and late-January winter storm troughs.</li>
 </ol>
-<div class="callout callout-style-simple callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-January 2025 Network Benchmarks (Queries 4 &amp; 6a)
-</div>
-</div>
-<div class="callout-body-container callout-body">
+<section id="january-2025-network-benchmarks-queries-4-6a" class="level3">
+<h3 class="anchored" data-anchor-id="january-2025-network-benchmarks-queries-4-6a">January 2025 Network Benchmarks (Queries 4 &amp; 6a)</h3>
 <ul>
 <li><strong>Total Canceled Flights (Q6a):</strong> <strong>16,312 flights</strong> canceled out of 539,747 scheduled (<strong>3.02%</strong> network cancellation rate).</li>
 <li><strong>Worst Overall Origin Airport (Q4):</strong> <strong>Santa Maria Public / Capt.&nbsp;G. Allan Hancock Field (<code>SMX</code>)</strong> posted the highest average departure delay at <strong>108.56 minutes</strong> (1.81 hours, treating early departures as 0 minutes).</li>
 </ul>
-</div>
-</div>
 <div id="load-data-and-imports" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show Python Code</summary>
@@ -251,6 +240,7 @@ January 2025 Network Benchmarks (Queries 4 &amp; 6a)
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>p7 <span class="op">=</span> pd.read_csv(<span class="st">'data/mini_project_meyer_jacob_jm3756_p7.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
+</section>
 </section>
 <section id="asymmetric-schedule-tail-risk-multi-day-delays-vs.-early-departures" class="level2">
 <h2 class="anchored" data-anchor-id="asymmetric-schedule-tail-risk-multi-day-delays-vs.-early-departures">1. Asymmetric Schedule Tail Risk: Multi-Day Delays vs.&nbsp;Early Departures</h2>
@@ -328,7 +318,7 @@ Figure&nbsp;1: Comparison of worst single departure delay (Q1) and earliest depa
 <h2 class="anchored" data-anchor-id="spoke-vulnerability-where-each-carrier-struggles-most">2. Spoke Vulnerability: Where Each Carrier Struggles Most</h2>
 <p>While <strong>Query 4</strong> identifies <strong>Santa Maria Public (<code>SMX</code>)</strong> as the single worst origin airport across the entire network (<strong>108.56 minutes</strong> average delay when early departures are floored at zero), breaking down each airline’s worst-performing origin airport (<strong>Query 5</strong>) shows <em>why</em> smaller stations dominate average delay rankings.</p>
 <p>Across the 14 carriers, worst-airport average delays span more than a twenty-fold range—from <strong>379.67 minutes (6.3 hours)</strong> for <strong>American Airlines at Missoula, MT (<code>MSO</code>)</strong> and <strong>287.00 minutes</strong> for <strong>SkyWest at Sarasota/Bradenton, FL (<code>SRQ</code>)</strong>, down to just <strong>18.40 minutes</strong> for <strong>Southwest Airlines at Hayden/Steamboat Springs, CO (<code>HDN</code>)</strong> (median across carriers: <strong>84.14 minutes</strong>). Notice how <strong>Allegiant Air’s</strong> worst station is <strong>Santa Maria (<code>SMX</code>) at 103.44 minutes</strong>, directly linking Query 5 back to Query 4’s overall airport leader <em>(with the slight difference between 108.56 and 103.44 reflecting Query 4’s zero-floor adjustment for early departures)</em>.</p>
-<div id="a1a43efe" class="cell" data-execution_count="3">
+<div id="ebebac59" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show Python Code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df_p5 <span class="op">=</span> p5.sort_values(<span class="st">"avg_departure_delay_min"</span>, ascending<span class="op">=</span><span class="va">True</span>).copy()</span>
@@ -573,9 +563,9 @@ Figure&nbsp;4: Daily completed flights and 3-day rolling average across January 
 <section id="summary-of-practical-takeaways" class="level2">
 <h2 class="anchored" data-anchor-id="summary-of-practical-takeaways">Summary of Practical Takeaways</h2>
 <ul>
-<li><strong>Book Mid-Week for Capacity &amp; Flexibility:</strong> Tuesday (<strong>15,390 flights/day</strong>) and Saturday (<strong>15,574 flights/day</strong>) offer the lowest network congestion, giving travelers substantially better rebooking inventory than peak Thursday/Sunday banks (~17,800 flights/day).</li>
-<li><strong>Pad Winter Connections Through Sun Belt Hubs:</strong> January 2025 demonstrates that Southern mega-hubs (<code>DFW</code>, <code>ATL</code>, <code>CLT</code>, <code>IAH</code>) experience acute cancellation spikes during winter weather events—making longer connection buffers or nonstop routings especially valuable during peak winter months.</li>
-<li><strong>Account for Spoke vs.&nbsp;Carrier Risk:</strong> Point-to-point carriers like Southwest (<code>WN</code>) exhibited tighter worst-case delay ceilings (12.0 hours) and lower worst-station averages (18.4 min) than hub-and-spoke carriers reliant on regional feeder networks (<code>AA</code>, <code>MQ</code>, <code>OH</code>).</li>
+<li>Book Mid-Week for Capacity &amp; Flexibility compared to peak periods. Tuesday (<strong>15,390 flights/day</strong>) and Saturday (<strong>15,574 flights/day</strong>) offer the lowest network congestion, giving travelers substantially better rebooking inventory than peak Thursday/Sunday banks (~17,800 flights/day).</li>
+<li>Winter storms can be particularly impactful to sun belt hubs but even northern locations like DCA are not immune. January 2025 demonstrates that Southern mega-hubs (<code>DFW</code>, <code>ATL</code>, <code>CLT</code>, <code>IAH</code>) experience acute cancellation spikes during winter weather events—making longer connection buffers or nonstop routings especially valuable during peak winter months.</li>
+<li>Point-to-point carriers like Southwest (<code>WN</code>) exhibited tighter worst-case delay ceilings (12.0 hours) and lower worst-station averages (18.4 min) than hub-and-spoke carriers reliant on regional feeder networks (<code>AA</code>, <code>MQ</code>, <code>OH</code>).</li>
 </ul>
 
 

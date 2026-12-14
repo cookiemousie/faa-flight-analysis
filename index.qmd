@@ -6,30 +6,24 @@ authors:
     email: jm3756@georgetown.edu
     affiliation: Georgetown University
     corresponding: true
-title-block-banner: "#29891895"
+title-block-banner: "#0b40b195"
 title-block-banner-color: "black"
 
 
 ---
 
-## Executive Snapshot
-
 ## Executive Overview
 
 In January 2025, U.S. reporting carriers scheduled **539,747 domestic flights**, completing **523,435** and canceling **16,312 (3.02%)**. While headline completion rates exceeded 96%, aggregating the network masks sharp operational vulnerabilities. Combining SQL aggregations across carrier, airport, and daily timelines reveals **four core takeaways** for travelers and aviation planners:
 
-1. **Schedule risk is profoundly asymmetric:** Carriers cap early departures within a tight 22–50 minute window, whereas worst-case departure delays stretch up to **55 hours**—with American Airlines and its regional partners experiencing the longest single-flight disruptions.
-2. **Average delay extremes cluster at low-frequency spokes, not mega-hubs:** A carrier's worst-performing origin airport is typically a regional or seasonal spoke (such as Santa Maria, CA or Missoula, MT) where limited recovery aircraft amplify disruptions.
-3. **Winter weather paralyzed Southern and Mid-Atlantic hubs:** Weather drove the majority of cancellations at **95.1% of affected airports** (271 of 285), hitting major connecting hubs like **Dallas/Fort Worth (`DFW`)** and **Atlanta (`ATL`)** hardest.
-4. **Rolling averages separate calendar quirks from storm shocks:** Smoothing daily volume over a 3-day window filters out recurring Tuesday/Saturday schedule dips to isolate the post-New Year travel surge and two distinct mid- and late-January winter storm troughs.
+1. Schedule risk is profoundly asymmetric with carriers cap early departures within a tight 22–50 minute window, whereas worst-case departure delays stretch up to **55 hours**—with American Airlines and its regional partners experiencing the longest single-flight disruptions.
+2. Low frequency spokes have higher average delays comapred to mega hubs. A carrier's worst-performing origin airport is typically a regional or seasonal spoke (such as Santa Maria, CA or Missoula, MT) where limited recovery aircraft amplify disruptions.
+3. The January 2025 storm paralyzed Southern and Mid-Atlantic hubs. Weather drove the majority of cancellations at **95.1% of affected airports** (271 of 285), hitting major connecting hubs like **Dallas/Fort Worth (`DFW`)** and **Atlanta (`ATL`)** hardest.
+4. Looking at rolling averages helps separate calendar quirks from storm shocks that we see. Smoothing daily volume over a 3-day window filters out recurring Tuesday/Saturday schedule dips to isolate the post-New Year travel surge and two distinct mid- and late-January winter storm troughs.
 
-::: {.callout-important appearance="simple"}
 ### January 2025 Network Benchmarks (Queries 4 & 6a)
 * **Total Canceled Flights (Q6a):** **16,312 flights** canceled out of 539,747 scheduled (**3.02%** network cancellation rate).
 * **Worst Overall Origin Airport (Q4):** **Santa Maria Public / Capt. G. Allan Hancock Field (`SMX`)** posted the highest average departure delay at **108.56 minutes** (1.81 hours, treating early departures as 0 minutes).
-:::
-
-
 
 ```{python}
 #| label: load-data-and-imports
@@ -162,8 +156,6 @@ plt.show()
 ```
 
 High-frequency fortress hubs maintain spare aircraft and reserve crews that absorb irregular operations. Outstations and leisure spokes (`MSO`, `SRQ`, `SMX`) often see only a handful of weekly flights—meaning a single winter storm or mechanical swap severely skews monthly reliability.
-
-
 
 ## 3. Winter Weather Paralyzed Southern & Mid-Atlantic Hubs
 
@@ -336,6 +328,6 @@ plt.show()
 
 ## Summary of Practical Takeaways
 
-* **Book Mid-Week for Capacity & Flexibility:** Tuesday (**15,390 flights/day**) and Saturday (**15,574 flights/day**) offer the lowest network congestion, giving travelers substantially better rebooking inventory than peak Thursday/Sunday banks (~17,800 flights/day).
-* **Pad Winter Connections Through Sun Belt Hubs:** January 2025 demonstrates that Southern mega-hubs (`DFW`, `ATL`, `CLT`, `IAH`) experience acute cancellation spikes during winter weather events—making longer connection buffers or nonstop routings especially valuable during peak winter months.
-* **Account for Spoke vs. Carrier Risk:** Point-to-point carriers like Southwest (`WN`) exhibited tighter worst-case delay ceilings (12.0 hours) and lower worst-station averages (18.4 min) than hub-and-spoke carriers reliant on regional feeder networks (`AA`, `MQ`, `OH`).
+* Book Mid-Week for Capacity & Flexibility compared to peak periods. Tuesday (**15,390 flights/day**) and Saturday (**15,574 flights/day**) offer the lowest network congestion, giving travelers substantially better rebooking inventory than peak Thursday/Sunday banks (~17,800 flights/day).
+* Winter storms can be particularly impactful to sun belt hubs but even northern locations like DCA are not immune. January 2025 demonstrates that Southern mega-hubs (`DFW`, `ATL`, `CLT`, `IAH`) experience acute cancellation spikes during winter weather events—making longer connection buffers or nonstop routings especially valuable during peak winter months.
+* Point-to-point carriers like Southwest (`WN`) exhibited tighter worst-case delay ceilings (12.0 hours) and lower worst-station averages (18.4 min) than hub-and-spoke carriers reliant on regional feeder networks (`AA`, `MQ`, `OH`).
