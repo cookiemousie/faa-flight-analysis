@@ -1,0 +1,20 @@
+project:
+  type: website
+  output-dir: docs
+
+execute:
+  dir: project
+  echo: true        #Hides raw Python/R code on the final webpage if false
+
+website:
+  title: "U.S. Airline On-Time Performance Analysis for January 2025"
+  navbar:
+    left:
+      - href: index.qmd
+        text: "Analysis & Story"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true
