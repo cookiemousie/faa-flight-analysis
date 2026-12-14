@@ -1,9 +1,64 @@
 ---
 title: "faa-flight-analysis"
 subtitle: "SQL & Visual Analysis of DOT On-Time Performance Data"
-format: html
+authors:
+  - name: Jacob Meyer
+    email: jm3756@georgetown.edu
+    affiliation: Georgetown University
+    corresponding: true
+title-block-banner: "#29891895"
+title-block-banner-color: "black"
+
+format: 
+    html:
+        df-print: kable
+        toc: true
+        code-fold: true
 ---
 
-This is a Quarto website.
+## Executive Snapshot
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+In January 2025, U.S. reporting carriers scheduled **539,747 domestic flights**, completing **523,435** and canceling **16,312 (3.02%)**. Three operational patterns define the month: extreme positive skewness in departure delays, severe winter-weather disruptions across Southern and Mid-Atlantic hubs, and strong weekly schedule cyclicality.
+
+
+
+```{python}
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
+
+p1 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p1.csv')
+p2 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p2.csv')
+p3 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p3.csv')
+p4 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p4.csv')
+p5 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p5.csv')
+p6a = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p6a.csv')
+p6b = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p6b.csv')
+p7 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p7.csv')
+```
+
+```{python}
+
+
+p1.head()
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+
+```{python}
+
+```
+
+
+```{python}
+
+```

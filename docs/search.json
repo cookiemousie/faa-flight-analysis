@@ -4,7 +4,14 @@
     "href": "index.html",
     "title": "faa-flight-analysis",
     "section": "",
-    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+    "text": "In January 2025, U.S. reporting carriers scheduled 539,747 domestic flights, completing 523,435 and canceling 16,312 (3.02%). Three operational patterns define the month: extreme positive skewness in departure delays, severe winter-weather disruptions across Southern and Mid-Atlantic hubs, and strong weekly schedule cyclicality.\n\n\nCode\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.ticker as mtick\n\np1 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p1.csv')\np2 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p2.csv')\np3 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p3.csv')\np4 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p4.csv')\np5 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p5.csv')\np6a = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p6a.csv')\np6b = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p6b.csv')\np7 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p7.csv')\n\n\n\n\nCode\np1.head()\n\n\n\n\n\n\n\n\n\nairline_name\nmax_departure_delay_min\n\n\n\n\n0\nSouthwest Airlines Co.: WN\n721\n\n\n1\nAlaska Airlines Inc.: AS\n827\n\n\n2\nHawaiian Airlines Inc.: HA\n971\n\n\n3\nRepublic Airline: YX\n1068\n\n\n4\nUnited Air Lines Inc.: UA\n1154"
+  },
+  {
+    "objectID": "index.html#executive-snapshot",
+    "href": "index.html#executive-snapshot",
+    "title": "faa-flight-analysis",
+    "section": "",
+    "text": "In January 2025, U.S. reporting carriers scheduled 539,747 domestic flights, completing 523,435 and canceling 16,312 (3.02%). Three operational patterns define the month: extreme positive skewness in departure delays, severe winter-weather disruptions across Southern and Mid-Atlantic hubs, and strong weekly schedule cyclicality.\n\n\nCode\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.ticker as mtick\n\np1 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p1.csv')\np2 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p2.csv')\np3 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p3.csv')\np4 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p4.csv')\np5 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p5.csv')\np6a = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p6a.csv')\np6b = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p6b.csv')\np7 = pd.read_csv('data/mini_project_meyer_jacob_jm3756_p7.csv')\n\n\n\n\nCode\np1.head()\n\n\n\n\n\n\n\n\n\nairline_name\nmax_departure_delay_min\n\n\n\n\n0\nSouthwest Airlines Co.: WN\n721\n\n\n1\nAlaska Airlines Inc.: AS\n827\n\n\n2\nHawaiian Airlines Inc.: HA\n971\n\n\n3\nRepublic Airline: YX\n1068\n\n\n4\nUnited Air Lines Inc.: UA\n1154"
   },
   {
     "objectID": "about.html",
